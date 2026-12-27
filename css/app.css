@@ -2061,8 +2061,9 @@ body[data-mode='reading'] #empty {
     padding: 0 4px;
   }
 
-  /* (the reading glass stays: it is the only way out of the mode, and a mode with no way out is a trap) */
-  #tray :is(#rb-prev, #rb-next, #rb-mag, #rb-hand) {
+  /* (the reading glass and the hand stay: the glass is the only way out of the mode, and the hand is the way to a
+     note written on the page - neither may be hidden on a phone) */
+  #tray :is(#rb-prev, #rb-next) {
 
     display: none;
   }
