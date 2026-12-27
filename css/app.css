@@ -2058,7 +2058,7 @@ body[data-mode='reading'] #empty {
     right: 8px;
     transform: none;
     justify-content: space-between;
-    padding: 0 4px;
+    padding: 0;
   }
 
   /* (the reading glass and the hand stay: the glass is the only way out of the mode, and the hand is the way to a
@@ -2068,21 +2068,25 @@ body[data-mode='reading'] #empty {
     display: none;
   }
   #rb-pages {
-    min-width: 52px !important;
+    min-width: 44px !important;
     padding: 0 2px;
   }
   .tray-tools {
     margin: 0;
   }
   .tray-tools button {
-    width: 35px;
+    width: 32px;
+  }
+  /* (the lens is not something she uses, and on a phone its room is the room the hand and redo need) */
+  #rb-mag {
+    display: none;
   }
   .tray-tools canvas {
     left: -6px;
   }
   #tray :is(#rb-undo, #rb-redo, #rb-bookmark) {
-    width: 38px;
-    min-width: 38px;
+    width: 33px;
+    min-width: 33px;
   }
   body[data-mode='reading'][data-chrome='hidden'] #tray {
     transform: translateY(18px);
