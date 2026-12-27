@@ -29,6 +29,7 @@ import { resetBook } from './textbook.js';
 import { fromType, reliefOf, resolvePaper, loadLibraryPaper, saveLibraryPaper, loadLivingWear, saveLivingWear, loadStrongThrough, saveStrongThrough } from './paper.js';
 import { clamp, lerp } from './anim.js';
 import { zip } from './zip.js';
+import { auto as autoSync } from './sync.js';
 
 const DEG = Math.PI / 180;
 
@@ -159,6 +160,7 @@ class App {
     this.emptyBin();
     this.ui.syncLight(this.lighting);
     store.persist();
+    autoSync(this); // her other device's books and ink, when it is set up and there is a connection
     requestAnimationFrame((t) => this.frame(t));
     setTimeout(() => this.reader.warm(), 1500); // the open book's parts and shaders, before the first one opens
   }

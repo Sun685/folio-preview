@@ -15,6 +15,7 @@ import { voiceTotals } from './store.js';
 import { packInstalled, installPack, removePack, packAbout, PACK_URL, PACK_NOTICE } from './pack.js';
 import { BIG, bigInstalled, installBig, removeBig } from './bigdict.js';
 import { flagsOf } from './markers.js';
+import { mountSync } from './sync-ui.js';
 import { Numbers, fold } from './text.js';
 import { $, books, choose, esc, field, fill, slider, typing, clearing } from './ui-common.js';
 import { SKIN_TILES, coverPic, spinePic, spineSize, tile } from './ui-pictures.js';
@@ -340,13 +341,15 @@ export class PanelUI {
              <p class="quiet">${BIG[k].words.toLocaleString('en-US')} headwords${BIG[k].withArabic ? `, with Arabic for ${BIG[k].withArabic.toLocaleString('en-US')} of them` : ', each with up to three senses and an example where the entry has one'}. Licence <b>${BIG[k].licence}</b> (share-alike: the dictionary files stay under that licence, the app does not). Made from ${BIG[k].sources}. It is not part of the app: nothing is downloaded until you press Download, it stays on this device, and Remove deletes it. <a href="${BIG[k].notice}" target="_blank" rel="noopener">Its notice, sources and licence</a>.</p>`).join('')}
            <p class="quiet">The key is stored on this device only: not in your books, not in a backup, and it never leaves the device except in the call to Google that asks for the translation. With a key, translations come from Gemini; without one - or if Google refuses the call - they come from the free service instead. Replace the key by pasting a new one and saving.</p>
          </section>
+         <section><h3>Between your devices</h3><div id="sy-sync"></div></section>
          <section><div class="line"><span>Storage</span><span class="quiet" id="st-storage"></span></div>
-         <div class="line"><span>Voice notes</span><span class="quiet" id="st-voice">none</span></div><div class="meter"><i id="st-bar"></i></div><div class="line" style="margin-top:6px"><span>Backup</span><span style="display:flex"><button type="button" class="ib" id="st-save" aria-label="Save everything in one file" title="Save everything in one file"${app.metas.length ? '' : ' disabled'}>${ICON.keep}</button><button type="button" class="ib" id="st-back" aria-label="Bring a backup back" title="Bring a backup back">${ICON.bring}</button></span></div><p class="quiet" id="st-when"></p><p class="quiet" id="st-keep" hidden>Add Folio to the Home Screen to keep your books safe.</p></section>
+         <div class="line"><span>Voice notes</span><span class="quiet" id="st-voice">none</span></div><div class="meter"><i id="st-bar"></i></div><div class="line" style="margin-top:6px"><span>Backup</span><span style="display:flex"><button type="button" class="ib" id="st-save" aria-label="Save everything in one file" title="Save everything in one file"${app.metas.length ? '' : ' disabled'}>${ICON.keep}</button><button type="button" class="ib" id="st-back" aria-label="Bring a backup back" title="Bring a backup back">${ICON.restore}</button></span></div><p class="quiet" id="st-when"></p><p class="quiet" id="st-keep" hidden>Add Folio to the Home Screen to keep your books safe.</p></section>
 
        </div>
        <div data-pane="help">${HOW}</div>`,
     );
     this.tabs(body, tab);
+    mountSync(app, body.querySelector('#sy-sync'));
     this.mountPaperEditor(body.querySelector('#pe-lib'), app.libraryPaper, (st, final) => app.setLibraryPaper(st, { final }));
     const wear = body.querySelector('#st-wear');
     wear.addEventListener('click', () => {
